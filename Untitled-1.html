@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proxy Visuel | Production Visuelle Algérie</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --gold: #FFD700;
+            --gold-dark: #B8860B;
+            --gold-light: #FFE55C;
+            --dark: #050505;
+            --dark-light: #0f0f0f;
+            --dark-lighter: #1a1a1a;
+            --text: #ffffff;
+            --text-muted: #a0a0a0;
+            --gradient-gold: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+        }
+        
+        /* Modern Loading */
+        #loader {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: var(--dark);
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+        .loader-circle {
+            width: 60px; height: 60px;
+            border: 3px solid rgba(255,215,0,0.1);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        .loader-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 4px;
+            background: var(--gradient-gold);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 2s infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+        
+        /* Navigation Modern */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 20px 5%;
+            background: rgba(5,5,5,0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,215,0,0.1);
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        nav.scrolled {
+            padding: 15px 5%;
+            background: rgba(5,5,5,0.95);
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        .logo {
+            font-size: 1.8rem;
+            background: var(--gradient-gold);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        }
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px; left: 0;
+            width: 0; height: 2px;
+            background: var(--gradient-gold);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Modern */
+        .hero {
+            min-height: 100vh;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255,215,0,0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,165,0,0.05) 0%, transparent 50%),
+                var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            padding: 0 5%;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23FFD700' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.4;
+        }
+        .hero-content {
+            max-width: 900px;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease;
+        }
+        .hero-badge {
+            display: inline-block;
+            padding: 10px 25px;
+            background: rgba(255,215,0,0.1);
+            border: 1px solid rgba(255,215,0,0.3);
+            border-radius: 50px;
+            color: var(--gold);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        .hero h1 {
+            font-size: clamp(3rem, 7vw, 5rem);
+            line-height: 1.1;
+            margin-bottom: 25px;
+            background: linear-gradient(to right, #fff 0%, var(--gold) 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+        }
+        .cta-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: var(--gradient-gold);
+            color: var(--dark);
+            box-shadow: 0 10px 30px rgba(255,215,0,0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255,215,0,0.4);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(255,215,0,0.05);
+        }
+        .btn-instagram {
+            background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+            color: white;
+            box-shadow: 0 10px 30px rgba(220,39,67,0.3);
+        }
+        .btn-instagram:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(220,39,67,0.4);
+        }
+        
+        /* Sections */
+        section {
+            padding: 120px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        .section-tag {
+            display: inline-block;
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+        .section-header h2 {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Modern Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            background: var(--dark-lighter);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 24px;
+            padding: 40px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--gradient-gold);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255,215,0,0.2);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(255,215,0,0.1) 0%, rgba(255,165,0,0.1) 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            color: var(--gold);
+            border: 1px solid rgba(255,215,0,0.2);
+            transition: all 0.3s;
+        }
+        .service-card:hover .icon-box {
+            background: var(--gradient-gold);
+            color: var(--dark);
+            transform: scale(1.1) rotate(5deg);
+        }
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+        .service-card p {
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        .service-list {
+            list-style: none;
+        }
+        .service-list li {
+            padding: 8px 0;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .service-list li::before {
+            content: '→';
+            color: var(--gold);
+            font-weight: bold;
+        }
+        
+        /* Instagram Section Modern */
+        .portfolio {
+            background: var(--dark-light);
+            position: relative;
+            overflow: hidden;
+        }
+        .portfolio::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,215,0,0.03) 0%, transparent 70%);
+        }
+        .instagram-box {
+            background: linear-gradient(135deg, rgba(255,215,0,0.05) 0%, rgba(255,165,0,0.05) 100%);
+            border: 1px solid rgba(255,215,0,0.2);
+            border-radius: 30px;
+            padding: 80px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .instagram-box::after {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366);
+            border-radius: 32px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .insta-icon-big {
+            font-size: 5rem;
+            margin-bottom: 25px;
+            background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .instagram-box h3 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        .instagram-box p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Packages sans prix */
+        .packages {
+            background: var(--dark);
+        }
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+        .package-card {
+            background: var(--dark-lighter);
+            border-radius: 24px;
+            padding: 50px 35px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+            transition: all 0.4s;
+        }
+        .package-card:hover {
+            border-color: rgba(255,215,0,0.3);
+            transform: translateY(-5px);
+        }
+        .package-card.featured {
+            background: linear-gradient(135deg, rgba(255,215,0,0.1) 0%, rgba(255,165,0,0.05) 100%);
+            border: 2px solid rgba(255,215,0,0.3);
+        }
+        .package-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gradient-gold);
+            color: var(--dark);
+            padding: 8px 25px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .package-icon {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        .package-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        .package-desc {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+        .package-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 30px;
+        }
+        .package-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+        }
+        .package-features li::before {
+            content: '✓';
+            color: var(--gold);
+            font-weight: bold;
+            width: 20px;
+            height: 20px;
+            background: rgba(255,215,0,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+        .price-tag {
+            font-size: 1.5rem;
+            color: var(--gold);
+            font-weight: 700;
+            margin: 20px 0;
+            display: block;
+        }
+        
+        /* About Modern */
+        .about {
+            background: var(--gradient-gold);
+        }
+        .about h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            background: var(--gradient-gold);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .about-text {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+        .stats-modern {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+            padding-top: 60px;
+            border-top: 1px solid rgba(255,215,0,0.1);
+        }
+        .stat-item h4 {
+            font-size: 3rem;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .stat-item p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        
+        /* Contact Modern */
+        .contact {
+            background: var(--dark-light);
+        }
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: start;
+        }
+        .contact-info-modern h3 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        .contact-info-modern > p {
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+        .info-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .info-card {
+            background: var(--dark-lighter);
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s;
+        }
+        .info-card:hover {
+            border-color: rgba(255,215,0,0.3);
+            transform: translateX(10px);
+        }
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,215,0,0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+        .info-content strong {
+            display: block;
+            color: var(--text);
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        .info-content span {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        
+        .contact-form-modern {
+            background: var(--dark-lighter);
+            padding: 50px;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 16px;
+            background: var(--dark);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(255,215,0,0.1);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        /* Footer Modern */
+        footer {
+            background: var(--dark);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding: 60px 5% 30px;
+            text-align: center;
+        }
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .social-modern {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .social-modern a {
+            width: 50px;
+            height: 50px;
+            background: var(--dark-lighter);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 1.3rem;
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .social-modern a:hover {
+            background: var(--gradient-gold);
+            color: var(--dark);
+            transform: translateY(-5px);
+            border-color: transparent;
+        }
+        .copyright {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        /* WhatsApp Float Modern */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.8rem;
+            box-shadow: 0 10px 30px rgba(37,211,102,0.4);
+            z-index: 1000;
+            transition: all 0.3s;
+            animation: pulse-green 2s infinite;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 15px 40px rgba(37,211,102,0.5);
+        }
+        @keyframes pulse-green {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0.7); }
+            50% { box-shadow: 0 0 0 20px rgba(37,211,102,0); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 968px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-modern {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .nav-links { display: none; }
+        }
+        @media (max-width: 768px) {
+            .packages-grid {
+                grid-template-columns: 1fr;
+            }
+            .package-card.featured {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loader -->
+    <div id="loader">
+        <div class="loader-circle"></div>
+        <div class="loader-text">PROXY VISUEL</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">PROXY VISUEL</a>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#realisations">Réalisations</a></li>
+                <li><a href="#packs">Packs</a></li>
+                <li><a href="#apropos">À Propos</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">L'impact commence ici</div>
+            <h1>L'Excellence Visuelle Réinventée</h1>
+            <p>Production audiovisuelle de luxe pour vos événements, mariages et projets corporate en Algérie.</p>
+            <div class="cta-group">
+                <a href="#contact" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i> Demander un Devis
+                </a>
+                <a href="#realisations" class="btn btn-instagram">
+                    <i class="fab fa-instagram"></i> Voir nos Réalisations
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+        <div class="section-header">
+            <div class="section-tag">Nos Expertises</div>
+            <h2>Services Premium</h2>
+            <p>Des solutions complètes pour immortaliser vos moments précieux avec élégance.</p>
+        </div>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="icon-box">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h3>Mariage Royal</h3>
+                <p>Couverture complète de votre jour J avec approche artistique et discrète.</p>
+                <ul class="service-list">
+                    <li>Séance des mariés</li>
+                    <li>Préparatifs & détails</li>
+                    <li>Cérémonie & réception</li>
+                    <li>Album luxe & vidéo 4K</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <div class="icon-box">
+                    <i class="fas fa-camera"></i>
+                </div>
+                <h3>Corporate & Branding</h3>
+                <p>Image de marque professionnelle pour entreprises et entrepreneurs.</p>
+                <ul class="service-list">
+                    <li>Portrait corporate</li>
+                    <li>Photographie produit</li>
+                    <li>Campagnes publicitaires</li>
+                    <li>Content réseaux sociaux</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <div class="icon-box">
+                    <i class="fas fa-video"></i>
+                </div>
+                <h3>Production Vidéo</h3>
+                <p>Films corporate, clips événementiels et contenu digital haut de gamme.</p>
+                <ul class="service-list">
+                    <li>Vidéos 4K & drones</li>
+                    <li>Reels & TikTok pro</li>
+                    <li>Montage cinématique</li>
+                    <li>Étalonnage avancé</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <div class="icon-box">
+                    <i class="fas fa-car"></i>
+                </div>
+                <h3>Automobile</h3>
+                <p>Mise en valeur de véhicules pour collectionneurs et concessionnaires.</p>
+                <ul class="service-list">
+                    <li>Shooting studio & extérieur</li>
+                    <li>Photos commercial</li>
+                    <li>Vidéos dynamiques</li>
+                    <li>360° & détails</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <div class="icon-box">
+                    <i class="fas fa-home"></i>
+                </div>
+                <h3>Immobilier Premium</h3>
+                <p>Photographie architecturale pour biens de luxe et projets immobiliers.</p>
+                <ul class="service-list">
+                    <li>Villas & appartements</li>
+                    <li>Vues aériennes drone</li>
+                    <li>Visites virtuelles</li>
+                    <li>Books commercial</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <div class="icon-box">
+                    <i class="fas fa-tv"></i>
+                </div>
+                <h3>Événements & LED</h3>
+                <p>Couverture événementielle et location d'écrans géants LED.</p>
+                <ul class="service-list">
+                    <li>Conférences & galas</li>
+                    <li>Écrans LED HD</li>
+                    <li>Direct & streaming</li>
+                    <li>Installation clé en main</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram Section -->
+    <section id="realisations" class="portfolio">
+        <div class="section-header">
+            <div class="section-tag">Portfolio</div>
+            <h2>Nos Réalisations</h2>
+            <p>Découvrez notre univers créatif sur Instagram</p>
+        </div>
+        
+        <div class="instagram-box">
+            <div class="insta-icon-big">
+                <i class="fab fa-instagram"></i>
+            </div>
+            <h3>@proxyvisuel</h3>
+            <p>Plus de 500 projets réalisés. Rejoignez notre communauté et laissez-vous inspirer par notre travail.</p>
+            <a href="https://instagram.com/proxy_visuel" target="_blank" class="btn btn-instagram">
+                <i class="fab fa-instagram"></i> Suivre sur Instagram
+            </a>
+        </div>
+    </section>
+
+    <!-- Packs (SANS PRIX) -->
+    <section id="packs" class="packages">
+        <div class="section-header">
+            <div class="section-tag">Formules</div>
+            <h2>Nos Packs Sur Mesure</h2>
+            <p>Des solutions adaptées à vos besoins. Contactez-nous pour un devis personnalisé.</p>
+        </div>
+        
+        <div class="packages-grid">
+            <div class="package-card">
+                <div class="package-icon">
+                    <i class="fas fa-gem"></i>
+                </div>
+                <h3>Pack Essentiel</h3>
+                <p class="package-desc">Idéal pour les petits événements et shootings simples</p>
+                <ul class="package-features">
+                    <li>Coverage photo professionnelle</li>
+                    <li>Sélection & retouche avancée</li>
+                    <li>Livraison digitale HD</li>
+                    <li>Galerie privée en ligne</li>
+                </ul>
+                <span class="price-tag">Sur Devis</span>
+                <a href="#contact" class="btn btn-outline" style="width: 100%; justify-content: center;">En savoir plus</a>
+            </div>
+            
+            <div class="package-card featured">
+                <div class="package-badge">RECOMMANDÉ</div>
+                <div class="package-icon">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <h3>Pack Premium</h3>
+                <p class="package-desc">Notre formule la plus demandée pour mariages et corporate</p>
+                <ul class="package-features">
+                    <li>Photo + Vidéo 4K</li>
+                    <li>Drone cinématique</li>
+                    <li>Album luxe imprimé</li>
+                    <li>Teaser réseaux sociaux</li>
+                    <li>Livraison express 48h</li>
+                </ul>
+                <span class="price-tag">Sur Devis</span>
+                <a href="#contact" class="btn btn-primary" style="width: 100%; justify-content: center;">Réserver</a>
+            </div>
+            
+            <div class="package-card">
+                <div class="package-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h3>Pack Sur-Mesure</h3>
+                <p class="package-desc">Solutions entièrement personnalisées pour grands événements</p>
+                <ul class="package-features">
+                    <li>Équipe dédiée sur place</li>
+                    <li>Multi-caméras & direct</li>
+                    <li>Écrans LED inclus</li>
+                    <li>Direction artistique</li>
+                    <li>Diffusion live</li>
+                </ul>
+                <span class="price-tag">Sur Devis</span>
+                <a href="#contact" class="btn btn-outline" style="width: 100%; justify-content: center;">Nous contacter</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="apropos" class="about">
+        <div class="section-tag">Qui Sommes-Nous</div>
+        <h2>L'Excellence Visuelle<br>à Alger</h2>
+        <p class="about-text">
+            Proxy Visuel est une maison de production audiovisuelle basée à <strong>Alger</strong>, spécialisée dans l'immortalisation des moments de vie et l'image de marque haut de gamme. Nous combinons expertise technique et sensibilité artistique pour créer des contenus qui marquent les esprits.
+        </p>
+        <p class="about-text">
+            De la photographie de mariage à la production corporate, en passant par les prises de vue aériennes par drone, nous mettons notre savoir-faire au service de vos projets les plus ambitieux en Algérie.
+        </p>
+        
+        <div class="stats-modern">
+            <div class="stat-item">
+                <h4>10+</h4>
+                <p>Années d'expérience</p>
+            </div>
+            <div class="stat-item">
+                <h4>500+</h4>
+                <p>Projets réalisés</p>
+            </div>
+            <div class="stat-item">
+                <h4>100%</h4>
+                <p>Clients satisfaits</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+        <div class="contact-wrapper">
+            <div class="contact-info-modern">
+                <div class="section-tag">Contact</div>
+                <h3>Parlons de<br>Votre Projet</h3>
+                <p>Remplissez le formulaire et notre équipe d'Alger vous répondra sous 24h.</p>
+                
+                <div class="info-cards">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="info-content">
+                            <strong>WhatsApp</strong>
+                            <span>+213 558 58 09 35</span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="info-content">
+                            <strong>Email</strong>
+                            <span>contact@proxyvisuel.dz</span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="info-content">
+                            <strong>Adresse</strong>
+                            <span>Alger Centre, Algérie</span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="info-content">
+                            <strong>Horaires</strong>
+                            <span>Dim - Jeu : 9h00 - 18h00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-form-modern">
+                <form id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nom complet</label>
+                            <input type="text" placeholder="Votre nom" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Téléphone</label>
+                            <input type="tel" placeholder="+213 558 58 09 35" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Type de projet</label>
+                        <select required>
+                            <option value="">Sélectionnez...</option>
+                            <option value="mariage">Mariage</option>
+                            <option value="corporate">Entreprise / Corporate</option>
+                            <option value="evenement">Événement privé</option>
+                            <option value="immobilier">Immobilier</option>
+                            <option value="autre">Autre demande</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Date de l'événement</label>
+                        <input type="date">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Décrivez votre projet</label>
+                        <textarea placeholder="Parlez-nous de vos besoins..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                        <i class="fas fa-paper-plane"></i> Envoyer la demande
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="social-modern">
+                <a href="https://instagram.com/proxy_visuel" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p class="copyright">
+                © 2024 Proxy Visuel. Tous droits réservés. | Alger, Algérie
+            </p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp -->
+    <a href="https://wa.me/213558580935" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').style.opacity = '0';
+                setTimeout(() => document.getElementById('loader').remove(), 600);
+            }, 1000);
+        });
+        
+        // Navbar scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+        
+        // Form
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            const original = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i> Message envoyé !';
+            btn.style.background = '#25D366';
+            setTimeout(() => {
+                btn.innerHTML = original;
+                btn.style.background = '';
+                this.reset();
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
